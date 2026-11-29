@@ -2,7 +2,6 @@ numbers = [4, 9, 7, 2]
 
 print("Original list:", numbers)
 
-
 def insertion_sort(numbers):
     for j in range(1, len(numbers)):
         key = numbers[j]
