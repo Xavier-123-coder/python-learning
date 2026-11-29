@@ -1,48 +1,50 @@
 def collect_numbers():
+    
     numbers = []
-    keep_going = False
 
     while True:
+
         choice = input("Type 'Start' to begin entering numbers or 'Exit' to quit:\t").strip().capitalize()
 
         if choice == "Start":
-            keep_going = True
             break
 
         elif choice == "Exit":
             print("Exiting the program.")
-            keep_going = False
             return None
 
         else:
             print("That isn't a choice. Please type 'Start' or 'Exit'.")
-    
-    while keep_going:
-        try:
-            element = int(input("Enter a number:\t"))
-        except ValueError:
-            print("Please enter a valid integer.")
-            continue
-        numbers.append(element)
+
+    def get():
+
+        print("Type 'Stop' to stop entering numbers, when you want")
 
         while True:
-            choice = input("Type 'Stop' to finish entering numbers or 'Continue' to enter another:\t").strip().capitalize()
 
-            if choice == "Continue":
-                break
-    
-            elif choice == "Stop":
-                keep_going = False
-                break
+            element = input("Enter a number:\t").strip().capitalize()
 
+            if element == "Stop" and len(numbers) == 0:
+                print("You must have entered at least one number first before you can stop entering them")
+                continue
+            elif element == "Stop":
+                break
             else:
-                print("That isn't a choice. Please type 'Stop' or 'Continue'.")
+                try:
+                    element = int(element)
+                except ValueError:
+                    print("That isn't an option. Please enter 'Stop' or an number")
+                    continue
+            
+            numbers.append(element)
+
+    get()
 
     return numbers
     
-numbers = collect_numbers()
+list = collect_numbers()
 
-if numbers is None:
+if list is None:
     print("Program cancelled.")
 else:
-    print(numbers)
+    print(list)
