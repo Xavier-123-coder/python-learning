@@ -1,4 +1,3 @@
-
 def insertion_sort(numbers):
     for j in range(1, len(numbers)):
         key = numbers[j]
@@ -10,8 +9,3 @@ def insertion_sort(numbers):
 
         numbers[i + 1] = key
     return numbers
-
-
-sorted_numbers = insertion_sort(numbers)
-
-print("\nFinal sorted list:", sorted_numbers)

@@ -10,7 +10,6 @@ def collect_numbers():
             break
 
         elif choice == "Exit":
-            print("Exiting the program.")
             return None
 
         else:
@@ -41,10 +40,3 @@ def collect_numbers():
     get()
 
     return numbers
-    
-list = collect_numbers()
-
-if list is None:
-    print("Program cancelled.")
-else:
-    print(list)
